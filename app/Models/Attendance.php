@@ -11,9 +11,15 @@ class Attendance extends Model
 
     protected $fillable = [
         'user_id',
-        'latitude',
-        'longitude',
-        'photo_path',
+        'date',
+        'time_in',
+        'time_out',
+        'lat_in',
+        'long_in',
+        'lat_out',
+        'long_out',
+        'photo_in',
+        'photo_out',
         'status',
     ];
 

@@ -16,10 +16,16 @@ return new class extends Migration
         Schema::create('attendances', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->string('latitude');
-            $table->string('longitude');
-            $table->string('photo_path');
-            $table->enum('status', ['hadir', 'terlambat'])->default('hadir');
+            $table->date('date');
+            $table->time('time_in')->nullable();
+            $table->time('time_out')->nullable();
+            $table->string('lat_in')->nullable();
+            $table->string('long_in')->nullable();
+            $table->string('lat_out')->nullable();
+            $table->string('long_out')->nullable();
+            $table->string('photo_in')->nullable();
+            $table->string('photo_out')->nullable();
+            $table->enum('status', ['hadir', 'terlambat', 'izin', 'sakit'])->default('hadir');
             $table->timestamps();
         });
     }

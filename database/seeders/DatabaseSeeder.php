@@ -2,18 +2,33 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     *
-     * @return void
-     */
-    public function run()
+    public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
+        // 1. Buat User Admin
+        User::create([
+            'name'     => 'Admin Absensi',
+            'email'    => 'admin@gmail.com',
+            'password' => Hash::make('password'),
+            'role'     => 'admin',
+        ]);
+
+        // 2. Buat User Pegawai
+        User::create([
+            'name'     => 'Pegawai Test',
+            'email'    => 'pegawai@gmail.com',
+            'password' => Hash::make('password'),
+            'role'     => 'pegawai',
+        ]);
+
+        // 3. Panggil Seeder Kantor
+        $this->call([
+            OfficeSeeder::class,
+        ]);
     }
 }
